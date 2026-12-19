@@ -1,0 +1,1767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Care | Student Support Platform</title>
+
+<style>
+/* ================= GLOBAL STYLES ================= */
+:root {
+    --navy: #102a56;
+    --blue: #2463eb;
+    --light: #eaf3ff;
+    --white: #ffffff;
+    --text: #26364d;
+    --muted: #718096;
+    --border: #e2e8f0;
+    --green: #16a36a;
+    --shadow: 0 8px 30px rgba(16,42,86,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: #f8fbff;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.btn {
+    padding: 12px 23px;
+    border: none;
+    border-radius: 8px;
+    background: var(--blue);
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: var(--navy);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
+
+/* ================= NAVIGATION ================= */
+
+header {
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo-icon {
+    background: var(--blue);
+    color: white;
+    padding: 7px 11px;
+    border-radius: 10px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 27px;
+    color: var(--navy);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    background: linear-gradient(120deg, #102a56 0%, #164c91 55%, #327bd0 100%);
+    color: white;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 7px 15px;
+    background: rgba(255,255,255,.15);
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #dceaff;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 8%;
+    top: 18%;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    display: grid;
+    place-items: center;
+    font-size: 150px;
+}
+
+.hero-decoration::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+}
+
+/* ================= QUICK STATS ================= */
+
+.quick-stats {
+    margin-top: -35px;
+    position: relative;
+    z-index: 5;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    gap: 20px;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box h3 {
+    font-size: 30px;
+    color: var(--blue);
+}
+
+.stat-box p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ================= SERVICES ================= */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 27px 22px;
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    border: 1px solid transparent;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: #bcd6ff;
+}
+
+.service-icon {
+    font-size: 35px;
+    background: var(--light);
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 65px;
+    margin-bottom: 17px;
+}
+
+.service-card button {
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+/* ================= COMPLAINT SECTION ================= */
+
+.complaint-section {
+    background: var(--light);
+}
+
+.complaint-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.info-panel {
+    background: var(--navy);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.info-panel h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.info-panel p {
+    color: #c9dcfa;
+    margin-bottom: 20px;
+}
+
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    margin: 15px 0;
+}
+
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.form-card h3 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: #fbfdff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard {
+    background: white;
+}
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-top h3 {
+    color: var(--navy);
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.dashboard-stat {
+    padding: 23px;
+    border-radius: 12px;
+    background: #f1f6ff;
+    border: 1px solid #e1eaff;
+}
+
+.dashboard-stat h2 {
+    color: var(--blue);
+    font-size: 29px;
+}
+
+.dashboard-stat p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    background: #f1f6ff;
+    color: var(--navy);
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #946200;
+}
+
+.resolved {
+    background: #d8f7e8;
+    color: #087744;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
+
+/* ================= ABOUT ================= */
+
+.about {
+    background: #f8fbff;
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.about-visual {
+    background: linear-gradient(135deg,#dceaff,#a8cbff);
+    border-radius: 20px;
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+    font-size: 125px;
+}
+
+.about-content h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.about-points {
+    list-style: none;
+}
+
+.about-points li {
+    margin: 10px 0;
+    color: var(--text);
+}
+
+/* ================= CONTACT ================= */
+
+.contact {
+    background: var(--light);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-details {
+    background: var(--navy);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.contact-details h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.contact-details p {
+    color: #d1e1fa;
+    margin: 15px 0;
+}
+
+.socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.socials a {
+    background: rgba(255,255,255,.15);
+    padding: 10px 13px;
+    border-radius: 8px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #0b1d3b;
+    color: white;
+    padding: 50px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+footer h3 {
+    margin-bottom: 17px;
+}
+
+footer p, footer a {
+    font-size: 13px;
+    color: #b9c9e2;
+    display: block;
+    margin-bottom: 10px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid #263b5d;
+    text-align: center;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #b9c9e2;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-modal {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    background: none;
+    border: none;
+    font-size: 25px;
+}
+
+.modal-content h2 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+/* ================= NOTIFICATIONS ================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--green);
+    color: white;
+    padding: 15px 22px;
+    border-radius: 9px;
+    box-shadow: var(--shadow);
+    z-index: 3000;
+    display: none;
+    max-width: calc(100% - 30px);
+}
+
+.toast.error {
+    background: #dc3545;
+}
+
+/* ================= BACK TO TOP ================= */
+
+.back-top {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    font-size: 20px;
+    display: none;
+    z-index: 100;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 950px) {
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-decoration {
+        opacity: .35;
+        right: 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .stats-grid,
+    .dashboard-stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .complaint-layout,
+    .about-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+
+@media(max-width: 480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        padding: 18px;
+    }
+
+    .stat-box h3 {
+        font-size: 23px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .form-card,
+    .info-panel {
+        padding: 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+<nav class="navbar container">
+
+    <a href="#home" class="logo">
+        <span class="logo-icon">CC</span>
+        Campus Care
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#complaints">Complaints</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-actions" id="navActions">
+        <button class="btn btn-outline" style="color:var(--blue);border-color:var(--blue)"
+        onclick="openModal('loginModal')">Login</button>
+
+        <button class="btn" onclick="openModal('registerModal')">
+            Register
+        </button>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+<div class="container">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">🎓 Smart Campus Management Platform</span>
+
+        <h1>Your Campus,<br>Your Care</h1>
+
+        <p>
+            Making campus life smarter, safer, and better
+            for every student.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#complaints" class="btn">Get Started →</a>
+            <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+
+    </div>
+
+    <div class="hero-decoration">🎓</div>
+
+</div>
+</section>
+
+<!-- ================= QUICK STATS ================= -->
+
+<div class="quick-stats container">
+<div class="stats-grid">
+
+    <div class="stat-box">
+        <h3>08+</h3>
+        <p>Campus Services</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>24/7</h3>
+        <p>Online Access</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>100%</h3>
+        <p>Student Focused</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>1</h3>
+        <p>Unified Platform</p>
+    </div>
+
+</div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+
+<section id="services">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Our Campus Services</h2>
+        <p>Everything you need for a better campus experience.</p>
+    </div>
+
+    <div class="services-grid" id="servicesGrid">
+
+        <div class="service-card">
+            <div class="service-icon">🏠</div>
+            <h3>Hostel Management</h3>
+            <p>Access hostel information and report accommodation-related issues.</p>
+            <button onclick="useService('Hostel Management')">Explore Service →</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🍽️</div>
+            <h3>Canteen Services</h3>
+            <p>Get canteen information, food-related support and service assistance.</p>
+            <button onclick="useService('Canteen Services')">Explore Service →</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📚</div>
+            <h3>Library Services</h3>
+            <p>Report library issues and request assistance with resources.</p>
+            <button onclick="useService('Library Services')">Explore Service →</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚌</div>
+            <h3>Transportation</h3>
+            <p>Submit bus route, transport and college travel-related complaints.</p>
+            <button onclick="useService('Transportation')">Explore Service →</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🏥</div>
+            <h3>Medical Assistance</h3>
+            <p>Find campus medical support and submit non-emergency requests.</p>
+            <button onclick="useService('Medical Assistance')">Explore Service →</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>Campus Maintenance</h3>
+            <p>Report classroom, laboratory and infrastructure maintenance issues.</p>
+            <button onclick="useService('Campus Maintenance')">Explore Service →</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🔎</div>
+            <h3>Lost and Found</h3>
+            <p>Report lost belongings and request help locating found items.</p>
+            <button onclick="useService('Lost and Found')">Explore Service →</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🤝</div>
+            <h3>Student Support</h3>
+            <p>Connect with campus support for general student concerns.</p>
+            <button onclick="useService('Student Support')">Explore Service →</button>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ================= COMPLAINT MANAGEMENT ================= -->
+
+<section class="complaint-section" id="complaints">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Complaint Management</h2>
+        <p>We value your feedback. Let us know how we can improve.</p>
+    </div>
+
+    <div class="complaint-layout">
+
+        <div class="info-panel">
+            <h3>Your Voice Matters!</h3>
+
+            <p>
+                Campus Care provides a simple way for students
+                to communicate their problems to the college administration.
+            </p>
+
+            <ul class="info-list">
+                <li>✓ Easy complaint submission</li>
+                <li>✓ Unique complaint tracking ID</li>
+                <li>✓ Transparent complaint status</li>
+                <li>✓ Centralized student support</li>
+                <li>✓ Convenient online access</li>
+            </ul>
+
+            <br>
+            <p><strong>Note:</strong> Submitted complaints are saved in this browser for demonstration purposes.</p>
+        </div>
+
+        <div class="form-card">
+
+            <h3>Submit a Complaint</h3>
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label for="studentName">Student Name *</label>
+                    <input type="text" id="studentName"
+                    placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentID">Student ID *</label>
+                    <input type="text" id="studentID"
+                    placeholder="Example: 24A91A0001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department *</label>
+                    <select id="department" required>
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>CSE - AIML</option>
+                        <option>CSE - DS</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Complaint Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Hostel Management</option>
+                        <option>Canteen Services</option>
+                        <option>Library Services</option>
+                        <option>Transportation</option>
+                        <option>Medical Assistance</option>
+                        <option>Campus Maintenance</option>
+                        <option>Lost and Found</option>
+                        <option>Student Support</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Complaint Description *</label>
+                    <textarea id="description"
+                    placeholder="Describe your complaint here..."
+                    minlength="10" required></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%">
+                    Submit Complaint →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ================= STUDENT DASHBOARD ================= -->
+
+<section class="dashboard" id="dashboard">
+<div class="container">
+
+    <div class="dashboard-top">
+        <div>
+            <h2 style="color:var(--navy)">Student Dashboard</h2>
+            <p style="color:var(--muted)">Monitor your campus complaints.</p>
+        </div>
+
+        <button class="btn" onclick="refreshDashboard()">
+            ↻ Refresh Dashboard
+        </button>
+    </div>
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-stat">
+            <h2 id="totalCount">0</h2>
+            <p>Total Complaints</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <h2 id="pendingCount">0</h2>
+            <p>Pending Complaints</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <h2 id="resolvedCount">0</h2>
+            <p>Resolved Complaints</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <h2>08</h2>
+            <p>Available Services</p>
+        </div>
+
+    </div>
+
+    <h3 style="color:var(--navy);margin-bottom:15px">
+        Complaint History
+    </h3>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Complaint ID</th>
+                    <th>Student</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="complaintTable">
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No complaints submitted yet.
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+<div class="container">
+
+    <div class="about-layout">
+
+        <div class="about-visual">
+            🏫
+        </div>
+
+        <div class="about-content">
+
+            <h2>About Campus Care</h2>
+
+            <p>
+                Campus Care is a digital campus management and student
+                support platform designed to make college life easier.
+            </p>
+
+            <p>
+                Our goal is to connect students and college administration
+                through one centralized platform where students can access
+                campus services, submit complaints and monitor their status.
+            </p>
+
+            <ul class="about-points">
+                <li>✓ Better communication between students and staff.</li>
+                <li>✓ Faster and organized complaint management.</li>
+                <li>✓ Easy access to essential campus services.</li>
+                <li>✓ Improved student experience.</li>
+            </ul>
+
+            <br>
+            <a href="#services" class="btn">Discover Our Services</a>
+
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p>Have a question? We would love to hear from you.</p>
+    </div>
+
+    <div class="contact-layout">
+
+        <div class="contact-details">
+
+            <h3>Contact Information</h3>
+
+            <p>📍 College Campus, Hyderabad, Telangana</p>
+            <p>✉️ support@campuscare.edu</p>
+            <p>📞 +91 98765 43210</p>
+            <p>🕒 Monday - Saturday, 9 AM - 5 PM</p>
+
+            <div class="socials">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+
+        </div>
+
+        <div class="form-card">
+
+            <h3>Send Us a Message</h3>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label for="contactName">Name *</label>
+                    <input type="text" id="contactName"
+                    placeholder="Your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactEmail">Email *</label>
+                    <input type="email" id="contactEmail"
+                    placeholder="Your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactMessage">Message *</label>
+                    <textarea id="contactMessage"
+                    placeholder="Write your message..."
+                    minlength="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+<div class="container">
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="logo" style="color:white;margin-bottom:15px">
+                <span class="logo-icon">CC</span>
+                Campus Care
+            </div>
+
+            <p>
+                Making campus life smarter, safer and better
+                for every student.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#dashboard">Dashboard</a>
+        </div>
+
+        <div>
+            <h3>Our Services</h3>
+            <a href="#services">Hostel</a>
+            <a href="#services">Library</a>
+            <a href="#services">Transportation</a>
+            <a href="#services">Student Support</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>Hyderabad, Telangana</p>
+            <p>support@campuscare.edu</p>
+            <p>+91 98765 43210</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Campus Care. All Rights Reserved.
+        Designed for a better campus experience.
+    </div>
+
+</div>
+</footer>
+
+<!-- ================= LOGIN MODAL ================= -->
+
+<div class="modal" id="loginModal">
+<div class="modal-content">
+
+    <button class="close-modal" onclick="closeModal('loginModal')">×</button>
+
+    <h2>Student Login</h2>
+
+    <form id="loginForm">
+
+        <div class="form-group">
+            <label for="loginID">Student ID</label>
+            <input type="text" id="loginID" required
+            placeholder="Enter Student ID">
+        </div>
+
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required
+            placeholder="Enter Password">
+        </div>
+
+        <button class="btn" type="submit" style="width:100%">
+            Login
+        </button>
+
+    </form>
+
+    <p style="margin-top:15px;font-size:13px;color:var(--muted)">
+        Demo interface: authentication requires a connected backend.
+    </p>
+
+</div>
+</div>
+
+<!-- ================= REGISTER MODAL ================= -->
+
+<div class="modal" id="registerModal">
+<div class="modal-content">
+
+    <button class="close-modal" onclick="closeModal('registerModal')">×</button>
+
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="registerName">Full Name</label>
+            <input type="text" id="registerName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="registerID">Student ID</label>
+            <input type="text" id="registerID" required>
+        </div>
+
+        <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" required>
+        </div>
+
+        <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword"
+            minlength="6" required>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%">
+            Register
+        </button>
+
+    </form>
+
+    <p style="margin-top:15px;font-size:13px;color:var(--muted)">
+        Demo interface: account registration requires a backend
+        for secure authentication.
+    </p>
+
+</div>
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="back-top" id="backTop" onclick="scrollToTop()"
+aria-label="Back to top">↑</button>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* ================= NAVIGATION ================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+    menuBtn.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+// Close mobile menu after clicking a navigation link
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
+
+
+/* ================= TOAST NOTIFICATION ================= */
+
+let toastTimer;
+
+function showToast(message, type = "success") {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.className = "toast";
+
+    if(type === "error") {
+        toast.classList.add("error");
+    }
+
+    toast.style.display = "block";
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 3500);
+}
+
+
+/* ================= MODAL FUNCTIONS ================= */
+
+function openModal(id) {
+    document.getElementById(id).classList.add("active");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("active");
+}
+
+// Close modal when clicking outside
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click", function(event) {
+
+        if(event.target === modal) {
+            modal.classList.remove("active");
+        }
+
+    });
+
+});
+
+// Close modal using Escape key
+document.addEventListener("keydown", function(event) {
+
+    if(event.key === "Escape") {
+        document.querySelectorAll(".modal").forEach(modal => {
+            modal.classList.remove("active");
+        });
+    }
+
+});
+
+
+/* ================= LOCAL STORAGE ================= */
+
+// Retrieve complaints saved in the browser
+function getComplaints() {
+
+    try {
+        const data = JSON.parse(
+            localStorage.getItem("campusCareComplaints")
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch(error) {
+        return [];
+    }
+}
+
+// Save complaints
+function saveComplaints(complaints) {
+    localStorage.setItem(
+        "campusCareComplaints",
+        JSON.stringify(complaints)
+    );
+}
+
+
+/* ================= UNIQUE COMPLAINT ID ================= */
+
+function generateComplaintID() {
+
+    const randomNumber = Math.floor(10000 + Math.random() * 90000);
+
+    return "CC-" + Date.now().toString().slice(-7) + randomNumber;
+
+}
+
+
+/* ================= COMPLAINT SUBMISSION ================= */
+
+const complaintForm = document.getElementById("complaintForm");
+
+complaintForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value.trim();
+    const studentID = document.getElementById("studentID").value.trim();
+    const department = document.getElementById("department").value;
+    const category = document.getElementById("category").value;
+    const description = document.getElementById("description").value.trim();
+
+    // Validate required fields
+    if(!name || !studentID || !department || !category || !description) {
+        showToast("Please fill in all required fields.", "error");
+        return;
+    }
+
+    if(description.length < 10) {
+        showToast("Description must contain at least 10 characters.", "error");
+        return;
+    }
+
+    // Generate complaint information
+    const complaint = {
+
+        id: generateComplaintID(),
+
+        name: name,
+
+        studentID: studentID,
+
+        department: department,
+
+        category: category,
+
+        description: description,
+
+        date: new Date().toLocaleDateString("en-IN"),
+
+        status: "Pending"
+
+    };
+
+    // Store complaint
+    const complaints = getComplaints();
+
+    complaints.push(complaint);
+
+    try {
+
+        saveComplaints(complaints);
+
+    } catch(error) {
+
+        showToast("Unable to save complaint. Check browser storage.", "error");
+        return;
+
+    }
+
+    complaintForm.reset();
+
+    showToast("Complaint submitted successfully! ID: " + complaint.id);
+
+    refreshDashboard();
+
+    // Show dashboard after submission
+    setTimeout(() => {
+        document.getElementById("dashboard").scrollIntoView({
+            behavior: "smooth"
+        });
+    }, 500);
+
+});
+
+
+/* ================= DASHBOARD ================= */
+
+function refreshDashboard() {
+
+    const complaints = getComplaints();
+
+    const total = complaints.length;
+
+    const pending = complaints.filter(
+        item => item.status === "Pending"
+    ).length;
+
+    const resolved = complaints.filter(
+        item => item.status === "Resolved"
+    ).length;
+
+    document.getElementById("totalCount").textContent = total;
+
+    document.getElementById("pendingCount").textContent = pending;
+
+    document.getElementById("resolvedCount").textContent = resolved;
+
+    const table = document.getElementById("complaintTable");
+
+    table.innerHTML = "";
+
+    if(total === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-message">
+                    No complaints submitted yet.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    // Display newest complaints first
+    complaints.slice().reverse().forEach(complaint => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            complaint.id,
+            complaint.name,
+            complaint.category,
+            complaint.date
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        const statusCell = document.createElement("td");
+
+        const statusBadge = document.createElement("span");
+
+        statusBadge.className = "status " +
+            (complaint.status === "Resolved" ? "resolved" : "pending");
+
+        statusBadge.textContent = complaint.status;
+
+        statusCell.appendChild(statusBadge);
+
+        row.appendChild(statusCell);
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+/* ================= SERVICE INTERACTION ================= */
+
+function useService(serviceName) {
+
+    document.getElementById("category").value = serviceName;
+
+    document.getElementById("complaints").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    showToast(serviceName + " selected. You can submit your request.");
+
+}
+
+
+/* ================= CONTACT FORM ================= */
+
+document.getElementById("contactForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("contactName").value.trim();
+
+        const email = document.getElementById("contactEmail").value.trim();
+
+        const message = document.getElementById("contactMessage").value.trim();
+
+        if(!name || !email || !message) {
+            showToast("Please complete all contact fields.", "error");
+            return;
+        }
+
+        // Demonstration only: no email is actually sent.
+        this.reset();
+
+        showToast("Thank you! Your message has been recorded in this demo.");
+
+    }
+);
+
+
+/* ================= LOGIN FORM ================= */
+
+document.getElementById("loginForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        showToast(
+            "Demo login only. Connect a secure backend to authenticate.",
+            "error"
+        );
+
+    }
+);
+
+
+/* ================= REGISTER FORM ================= */
+
+document.getElementById("registerForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        showToast(
+            "Demo registration only. Backend authentication is required.",
+            "error"
+        );
+
+    }
+);
+
+
+/* ================= BACK TO TOP ================= */
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+
+    if(window.scrollY > 350) {
+        backTop.style.display = "block";
+    } else {
+        backTop.style.display = "none";
+    }
+
+});
+
+function scrollToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* ================= INITIALIZE DASHBOARD ================= */
+
+// Load existing complaints when page opens
+refreshDashboard();
+
+</script>
+
+</body>
+</html>
